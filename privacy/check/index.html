@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to check for yourself that OsmoSwitcher is signed, sandboxed and sends nothing you type.">
+  <title data-ru="Как проверить OsmoSwitcher">How to check OsmoSwitcher</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../lang.js"></script>
+</head>
+<body>
+  <main class="shell narrow">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="../../">OsmoSwitcher</a>
+      <div class="nav-links">
+        <a href="../../privacy/" data-only="en">Privacy</a>
+        <a href="../../terms/" data-only="en">Terms</a>
+        <a href="../../support/" data-only="en">Support</a>
+        <a href="../../privacy/#ru" data-only="ru">Конфиденциальность</a>
+        <a href="../../terms/#ru" data-only="ru">Условия</a>
+        <a href="../../support/#ru" data-only="ru">Поддержка</a>
+        <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="ru">RU</button></span>
+      </div>
+    </nav>
+
+    <header data-only="en">
+      <p class="eyebrow">Don't take our word for it</p>
+      <h1>How to check that your typing stays on your computer</h1>
+      <p class="lede">A layout switcher sees every key you press, so it is fair to want proof. Here is how to check OsmoSwitcher yourself in a few minutes, with tools you already have or free ones.</p>
+    </header>
+
+    <article id="en" data-only="en">
+      <h2>On the Mac</h2>
+
+      <h3>1. Who made it, and that Apple checked it</h3>
+      <p>Open Terminal and run:</p>
+      <pre class="cmd">spctl -a -vv /Applications/OsmoSwitcher.app</pre>
+      <p>You should see <code>accepted</code>, <code>source=Notarized Developer ID</code> and <code>origin=Developer ID Application: Aleksandr Tatarintsev (JNLKXC465U)</code>. That means the app is signed by its developer and was scanned by Apple before release, and nobody has changed it since.</p>
+
+      <h3>2. What it is allowed to do</h3>
+      <pre class="cmd">codesign -d --entitlements - /Applications/OsmoSwitcher.app</pre>
+      <p>You'll see <code>app-sandbox</code>: the app runs in Apple's sandbox, so it cannot read your files, other apps' data, your camera or microphone. <code>files.user-selected.read-only</code> lets it open only the app you pick yourself when adding an exception. <code>network.client</code> lets it connect out, for the three things listed below.</p>
+
+      <h3>3. Where it connects</h3>
+      <p>Install a firewall that shows every connection: <a href="https://objective-see.org/products/lulu.html">LuLu</a> (free) or <a href="https://www.obdev.at/products/littlesnitch/">Little Snitch</a>. Then type for a while. The Mac version from this site connects only to:</p>
+      <ul>
+        <li><strong>switcher.osmosoft.app</strong>: the list of versions, about once a day;</li>
+        <li><strong>keys.osmosoft.app</strong>: checking a license key and counting installed copies, about once a day;</li>
+        <li><strong>github.com</strong>: only when you choose to install an update.</li>
+      </ul>
+      <p>None of these happens because you type. What each one sends is listed in the <a href="../site/">privacy policy</a>. To see the app's connections right now without installing anything:</p>
+      <pre class="cmd">lsof -nP -i -a -c OsmoSwitcher</pre>
+      <p>Usually it prints nothing: the app has no connection open.</p>
+
+      <h3>4. Cut it off entirely</h3>
+      <p>Block OsmoSwitcher in LuLu or Little Snitch. Fixing words keeps working, because the model that decides is inside the app. A lifetime key keeps working offline; a yearly key needs to be checked once in 30 days.</p>
+      <p>The version from the Mac App Store has no network access at all: <code>codesign</code> shows no <code>network.client</code> for it.</p>
+
+      <h2>On Windows</h2>
+      <p><strong>Who made it.</strong> The Microsoft Store version is signed by Microsoft after its own checks: right-click <code>OsmoSwitcher.exe</code> → Properties → Digital Signatures. The installer from this site isn't signed yet.</p>
+      <p><strong>Where it connects.</strong> Open Resource Monitor (<kbd>Win</kbd>+<kbd>R</kbd>, <code>resmon</code>) → Network and tick OsmoSwitcher.exe, or run in PowerShell:</p>
+      <pre class="cmd">Get-NetTCPConnection -OwningProcess (Get-Process OsmoSwitcher).Id</pre>
+      <p>It connects to the same addresses as on the Mac, and not while you type. You can block it in Windows Firewall, and fixing words keeps working.</p>
+
+      <p class="meta">Found something that doesn't match this page? Write to <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a>.</p>
+    </article>
+
+    <header id="ru" data-only="ru">
+      <p class="eyebrow">Не верьте нам на слово</p>
+      <h1>Как проверить, что набранное остаётся на вашем компьютере</h1>
+      <p class="lede">Переключатель раскладки видит каждую нажатую клавишу, поэтому доказательства требовать справедливо. Вот как за несколько минут проверить OsmoSwitcher самому, встроенными или бесплатными программами.</p>
+    </header>
+
+    <article lang="ru" data-only="ru">
+      <h2>На Mac</h2>
+
+      <h3>1. Кто сделал и проверила ли Apple</h3>
+      <p>Откройте Терминал и выполните:</p>
+      <pre class="cmd">spctl -a -vv /Applications/OsmoSwitcher.app</pre>
+      <p>Должно быть <code>accepted</code>, <code>source=Notarized Developer ID</code> и <code>origin=Developer ID Application: Aleksandr Tatarintsev (JNLKXC465U)</code>. Это значит, что программа подписана разработчиком, перед выпуском её проверила Apple, и с тех пор её никто не менял.</p>
+
+      <h3>2. Что ей разрешено</h3>
+      <pre class="cmd">codesign -d --entitlements - /Applications/OsmoSwitcher.app</pre>
+      <p>Вы увидите <code>app-sandbox</code>: программа работает в «песочнице» Apple и не может читать ваши файлы, данные других программ, камеру или микрофон. <code>files.user-selected.read-only</code> позволяет открыть только ту программу, которую вы сами выберете, добавляя исключение. <code>network.client</code> позволяет выходить в сеть — для трёх вещей ниже.</p>
+
+      <h3>3. Куда она подключается</h3>
+      <p>Поставьте файрвол, который показывает все подключения: <a href="https://objective-see.org/products/lulu.html">LuLu</a> (бесплатный) или <a href="https://www.obdev.at/products/littlesnitch/">Little Snitch</a>. И попечатайте. Версия для Mac с этого сайта подключается только к:</p>
+      <ul>
+        <li><strong>switcher.osmosoft.app</strong> — список версий, примерно раз в день;</li>
+        <li><strong>keys.osmosoft.app</strong> — проверка ключа и подсчёт установленных копий, примерно раз в день;</li>
+        <li><strong>github.com</strong> — только когда вы сами устанавливаете обновление.</li>
+      </ul>
+      <p>Ни одно из этих подключений не связано с тем, что вы печатаете. Что именно отправляется, написано в <a href="../site/#ru">политике конфиденциальности</a>. Посмотреть подключения программы прямо сейчас, ничего не устанавливая:</p>
+      <pre class="cmd">lsof -nP -i -a -c OsmoSwitcher</pre>
+      <p>Обычно команда ничего не выводит: открытых подключений у программы нет.</p>
+
+      <h3>4. Отключить от сети совсем</h3>
+      <p>Запретите OsmoSwitcher доступ в LuLu или Little Snitch. Исправление слов продолжит работать: нейросеть, которая решает, находится внутри программы. Ключ «навсегда» работает без сети, годовой нужно проверять раз в 30 дней.</p>
+      <p>У версии из Mac App Store доступа к сети нет вообще: <code>codesign</code> не покажет у неё <code>network.client</code>.</p>
+
+      <h2>На Windows</h2>
+      <p><strong>Кто сделал.</strong> Версию из Microsoft Store подписывает Microsoft после своей проверки: правый клик по <code>OsmoSwitcher.exe</code> → Свойства → Цифровые подписи. Установщик с этого сайта пока не подписан.</p>
+      <p><strong>Куда подключается.</strong> Откройте Монитор ресурсов (<kbd>Win</kbd>+<kbd>R</kbd>, <code>resmon</code>) → Сеть и отметьте OsmoSwitcher.exe, или выполните в PowerShell:</p>
+      <pre class="cmd">Get-NetTCPConnection -OwningProcess (Get-Process OsmoSwitcher).Id</pre>
+      <p>Адреса те же, что на Mac, и не во время набора. Можно запретить программе сеть в брандмауэре Windows — исправление слов продолжит работать.</p>
+
+      <p class="meta">Нашли расхождение с этой страницей? Напишите на <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a>.</p>
+    </article>
+
+    <footer>© 2026 OsmoSwitcher · <a href="https://osmosoft.app/">osmosoft</a></footer>
+  </main>
+</body>
+</html>
