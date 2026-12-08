@@ -1,11 +1,11 @@
 {
-    "version":  "0.1.12",
+    "version":  "0.1.13",
     "x64":  {
-                "url":  "https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/windows-0.1.12/OsmoSwitcher-Windows-x64-setup.exe",
-                "sha256":  "8d88d1277e13aff6762ad14d26bf7920364e5e95f019dfccd002df076d14cc80"
+                "url":  "https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/windows-0.1.13/OsmoSwitcher-Windows-x64-setup.exe",
+                "sha256":  "9eb2eebb3283fca5e2659fdb8f237d9be64465a9e4e545c806c632b972d56d28"
             },
     "arm64":  {
-                  "url":  "https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/windows-0.1.12/OsmoSwitcher-Windows-arm64-setup.exe",
-                  "sha256":  "129047dce6c55d33591a04dbe992b6ab0974fbdf864fb796a925a1146ac9056c"
+                  "url":  "https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/windows-0.1.13/OsmoSwitcher-Windows-arm64-setup.exe",
+                  "sha256":  "e66c30ea4a38c66e79f558d01c3ecc2e0a34abdd36e91742109b4ba9c8def7e4"
               }
 }
