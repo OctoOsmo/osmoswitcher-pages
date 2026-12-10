@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="lang.js"></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
           <p class="eyebrow">For Mac and Windows</p>
           <h1>Typed in the wrong layout? It's fixed.</h1>
           <p class="lede">OsmoSwitcher notices a word typed in the wrong keyboard layout as you type it, erases it and types it again in the right one: <em>ghbdtn</em> becomes <em>привет</em>, <em>руддщ</em> becomes <em>hello</em>.</p>
-          <p class="cta"><a class="button" href="#download">Download for Windows</a> <a class="button button-alt" href="https://keys.osmosoft.app/dl/mac">Download for Mac</a></p>
+          <p class="cta"><a class="button" data-os="win" href="#download">Download for Windows</a> <a class="button button-alt" data-os="mac" href="https://keys.osmosoft.app/dl/mac">Download for Mac</a></p>
           <p class="meta">7 days free on Mac and Windows · <a href="#free">A free key for the first 100</a> · Windows: Microsoft Store or an installer</p>
         </header>
 
@@ -85,11 +85,15 @@
         <h2>On the Mac</h2>
         <p class="meta">A menu bar app for macOS 15 and later.</p>
         <p id="download-mac" class="download"><a class="button" href="https://keys.osmosoft.app/dl/mac">Download for Mac</a> <span class="meta">&nbsp;Free for 7 days</span></p>
-        <p class="meta">Open the file and drag OsmoSwitcher to Applications. Signed and notarized by Apple.</p>
+        <ol class="mac-steps">
+          <li><strong>Install.</strong> Open the downloaded file and drag OsmoSwitcher to Applications, then open it from there, not from the disk image. Signed and notarized by Apple.</li>
+          <li><strong>Allow.</strong> Click Allow in the welcome window and turn on the switch next to OsmoSwitcher in System Settings. macOS may ask for your password.</li>
+          <li><strong>Try.</strong> Type <em>ghbdtn</em> and a space in the welcome window: it becomes <em>привет</em>. OsmoSwitcher has no window of its own: look for the octopus in the menu bar, top right, for settings and pause.</li>
+        </ol>
         <figure class="shot"><img src="shots/mac-1.jpg" alt="The OsmoSwitcher menu on a Mac: today's fixes and time saved, fix as you type, double Shift, excluded apps" loading="lazy"></figure>
         <div class="shot-row">
           <figure class="shot"><img src="shots/mac-2.jpg" alt="OsmoSwitcher Settings on a Mac" loading="lazy"></figure>
-          <figure class="shot"><img src="shots/mac-3.jpg" alt="The OsmoSwitcher purchase window on a Mac: a year or for good, in euros or rubles, and the key from the email" loading="lazy"></figure>
+          <figure class="shot"><img src="shots/mac-3.jpg" alt="The OsmoSwitcher key window on a Mac: a free key by email, a year or for good in euros or rubles, and the key from the email" loading="lazy"></figure>
         </div>
 
         <h2>On Windows</h2>
@@ -101,6 +105,21 @@
           <figure class="shot"><img src="shots/windows-stats.png" alt="OsmoSwitcher statistics on Windows: time saved and words fixed, by period" loading="lazy"><figcaption>Statistics: numbers only</figcaption></figure>
           <figure class="shot"><img src="shots/windows-settings.png" alt="OsmoSwitcher settings on Windows: fixing into English, virtual machines, sounds, starting with Windows" loading="lazy"><figcaption>Settings</figcaption></figure>
         </div>
+      </section>
+
+      <section class="can trouble" id="trouble" aria-label="Not fixing?">
+        <h2>Not fixing words?</h2>
+        <ul class="can-list">
+          <li><strong>Another layout switcher is running.</strong> Punto Switcher, Caramba, Lang Switcher and the like fight over the same words. OsmoSwitcher's menu warns about them: quit the other one.</li>
+          <li><strong>The permission is off.</strong> After a macOS update it can turn off by itself; the menu then says “Needs a permission”. Click Set Up… there, and if the switch is already on, turn it off and on again.</li>
+          <li><strong>Opened from the disk image.</strong> On the Mac, open OsmoSwitcher from Applications: a copy opened from the disk image or Downloads loses its permission after a restart.</li>
+          <li><strong>Secure typing.</strong> Password fields, and Terminal with Secure Keyboard Entry on, hide the keys from every app, OsmoSwitcher too.</li>
+          <li><strong>Paused or excluded.</strong> Check the menu: OsmoSwitcher may be paused, or the app you type in may be in the exceptions.</li>
+          <li><strong>The 7 days are over.</strong> Get a key in the app's key window: the first 100 are free.</li>
+          <li><strong>Windows: programs run as administrator.</strong> Windows keeps ordinary apps out of them, so OsmoSwitcher may not fix words there.</li>
+          <li><strong>A word was fixed wrong.</strong> Switch the layout back or press Shift twice, and the word returns as typed. Then please <a href="mailto:octoosmo@gmail.com?subject=OsmoSwitcher%20wrong%20fix">tell us the word</a>.</li>
+        </ul>
+        <p class="meta">Still stuck? Write to <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a>.</p>
       </section>
 
       <div class="two">
@@ -134,13 +153,13 @@
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button class="button" type="submit">Get a key</button>
         </form>
-        <p class="meta">The key comes by email only, one per address. <a href="privacy/site/">Privacy</a></p>
+        <p class="meta">The key comes by email only, one per address. Or ask for it right in the app, in the key window: the email's button fills it in. <a href="privacy/site/">Privacy</a></p>
       </section>
 
       <div class="dock" aria-hidden="true">
         <span class="dock-name"><img src="icon-512.png" alt="" width="28" height="28"> OsmoSwitcher <span class="meta">7 days free</span></span>
-        <a class="button" href="#download" tabindex="-1">Download for Windows</a>
-        <a class="button button-alt" href="https://keys.osmosoft.app/dl/mac" tabindex="-1">Download for Mac</a>
+        <a class="button" data-os="win" href="#download" tabindex="-1">Download for Windows</a>
+        <a class="button button-alt" data-os="mac" href="https://keys.osmosoft.app/dl/mac" tabindex="-1">Download for Mac</a>
       </div>
 
       <footer>© 2026 <a href="https://osmosoft.app/">osmosoft</a> · <a href="terms/">Terms</a> · <a href="privacy/">Privacy</a> · <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a></footer>
@@ -154,7 +173,7 @@
           <p class="eyebrow">Для Mac и Windows</p>
           <h1>Набрали не в той раскладке? Уже исправлено.</h1>
           <p class="lede">OsmoSwitcher замечает слово, набранное не в той раскладке, прямо во время набора, стирает его и печатает заново в нужной: <em>ghbdtn</em> становится <em>привет</em>, <em>руддщ</em> — <em>hello</em>.</p>
-          <p class="cta"><a class="button" href="#download-ru">Скачать для Windows</a> <a class="button button-alt" href="https://keys.osmosoft.app/dl/mac">Скачать для Mac</a></p>
+          <p class="cta"><a class="button" data-os="win" href="#download-ru">Скачать для Windows</a> <a class="button button-alt" data-os="mac" href="https://keys.osmosoft.app/dl/mac">Скачать для Mac</a></p>
           <p class="meta">7 дней бесплатно на Mac и Windows · <a href="#free-ru">Бесплатный ключ первым 100</a> · Windows: Microsoft Store или установщик · <a href="#rub">Купить картой РФ</a></p>
         </header>
 
@@ -202,11 +221,15 @@
         <h2>На Mac</h2>
         <p class="meta">Приложение в строке меню для macOS 15 и новее.</p>
         <p id="download-mac-ru" class="download"><a class="button" href="https://keys.osmosoft.app/dl/mac">Скачать для Mac</a> <span class="meta">&nbsp;7 дней бесплатно</span></p>
-        <p class="meta">Откройте файл и перетащите OsmoSwitcher в «Программы». Приложение подписано и заверено Apple.</p>
+        <ol class="mac-steps">
+          <li><strong>Установите.</strong> Откройте скачанный файл, перетащите OsmoSwitcher в «Программы» и запускайте оттуда, а не с диска установки. Приложение подписано и заверено Apple.</li>
+          <li><strong>Разрешите.</strong> Нажмите «Разрешить» в окне приветствия и включите переключатель рядом с OsmoSwitcher в Системных настройках. macOS может спросить пароль.</li>
+          <li><strong>Попробуйте.</strong> Наберите <em>ghbdtn</em> и пробел в окне приветствия — получится <em>привет</em>. Своего окна у OsmoSwitcher нет: ищите осьминога в строке меню справа вверху, там настройки и пауза.</li>
+        </ol>
         <figure class="shot"><img src="shots/mac-ru-1.jpg" alt="Меню OsmoSwitcher на Mac: сколько исправлено и сэкономлено сегодня, исправление на лету, двойной Shift, исключения" loading="lazy"></figure>
         <div class="shot-row">
           <figure class="shot"><img src="shots/mac-ru-2.jpg" alt="Настройки OsmoSwitcher на Mac" loading="lazy"></figure>
-          <figure class="shot"><img src="shots/mac-ru-3.jpg" alt="Окно покупки OsmoSwitcher на Mac: на год или навсегда, в евро или рублях, и ключ из письма" loading="lazy"></figure>
+          <figure class="shot"><img src="shots/mac-ru-3.jpg" alt="Окно ключа OsmoSwitcher на Mac: бесплатный ключ на почту, на год или навсегда в евро или рублях, и ключ из письма" loading="lazy"></figure>
         </div>
 
         <h2>На Windows</h2>
@@ -218,6 +241,21 @@
           <figure class="shot"><img src="shots/windows-stats-ru.png" alt="Статистика OsmoSwitcher в Windows: сколько времени сэкономлено и слов исправлено" loading="lazy"><figcaption>Статистика: только числа</figcaption></figure>
           <figure class="shot"><img src="shots/windows-settings-ru.png" alt="Настройки OsmoSwitcher в Windows: исправление на английский, виртуальные машины, звуки, автозапуск" loading="lazy"><figcaption>Настройки</figcaption></figure>
         </div>
+      </section>
+
+      <section class="can trouble" id="trouble-ru" aria-label="Не исправляет?">
+        <h2>Не исправляет?</h2>
+        <ul class="can-list">
+          <li><strong>Работает другой переключатель.</strong> Punto Switcher, Caramba, Lang Switcher и подобные спорят с OsmoSwitcher за одни и те же слова. Меню OsmoSwitcher предупредит о них — закройте другой.</li>
+          <li><strong>Выключено разрешение.</strong> После обновления macOS оно может выключиться само — тогда в меню написано «Нужно разрешение». Нажмите там «Настроить…», а если переключатель уже включён, выключите и снова включите его.</li>
+          <li><strong>Запущено с диска установки.</strong> На Mac открывайте OsmoSwitcher из «Программ»: копия, открытая с диска установки или из «Загрузок», теряет разрешение после перезапуска.</li>
+          <li><strong>Защищённый ввод.</strong> Поля паролей и Терминал с включённым «Защищённым вводом с клавиатуры» прячут клавиши от всех программ, и от OsmoSwitcher тоже.</li>
+          <li><strong>Пауза или исключение.</strong> Загляните в меню: OsmoSwitcher может стоять на паузе, а программа, в которой вы печатаете, — быть в исключениях.</li>
+          <li><strong>Закончились 7 дней.</strong> Получите ключ в окне ключа в программе — первым 100 бесплатно.</li>
+          <li><strong>Windows: программы от имени администратора.</strong> Windows не пускает в них обычные программы, поэтому OsmoSwitcher может там не исправлять.</li>
+          <li><strong>Слово исправилось не так.</strong> Переключите раскладку обратно или дважды нажмите Shift — слово вернётся как было. И, пожалуйста, <a href="mailto:octoosmo@gmail.com?subject=OsmoSwitcher%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0">пришлите нам это слово</a>.</li>
+        </ul>
+        <p class="meta">Не помогло? Напишите на <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a>.</p>
       </section>
 
       <div class="two">
@@ -251,7 +289,7 @@
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button class="button" type="submit">Получить ключ</button>
         </form>
-        <p class="meta">Ключ приходит только на почту, один на адрес. <a href="privacy/site/#ru">Конфиденциальность</a></p>
+        <p class="meta">Ключ приходит только на почту, один на адрес. Или попросите его прямо в программе, в окне ключа: кнопка в письме вставит его сама. <a href="privacy/site/#ru">Конфиденциальность</a></p>
       </section>
 
       <section class="card rub-card">
@@ -267,14 +305,29 @@
 
       <div class="dock" aria-hidden="true">
         <span class="dock-name"><img src="icon-512.png" alt="" width="28" height="28"> OsmoSwitcher <span class="meta">7 дней бесплатно</span></span>
-        <a class="button" href="#download-ru" tabindex="-1">Скачать для Windows</a>
-        <a class="button button-alt" href="https://keys.osmosoft.app/dl/mac" tabindex="-1">Скачать для Mac</a>
+        <a class="button" data-os="win" href="#download-ru" tabindex="-1">Скачать для Windows</a>
+        <a class="button button-alt" data-os="mac" href="https://keys.osmosoft.app/dl/mac" tabindex="-1">Скачать для Mac</a>
       </div>
 
       <footer>© 2026 <a href="https://osmosoft.app/">osmosoft</a> · <a href="terms/#ru">Условия</a> · <a href="privacy/#ru">Конфиденциальность</a> · <a href="mailto:octoosmo@gmail.com">octoosmo@gmail.com</a></footer>
     </div>
 
     <script src="demo.js" defer></script>
+    <script>
+      // The visitor's own system first: on a Mac, "Download for Mac" is the main button.
+      (() => {
+        const hints = navigator.userAgentData;
+        const mac = hints ? hints.platform === 'macOS' : /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
+        if (!mac) return;
+        for (const win of document.querySelectorAll('[data-os="win"]')) {
+          const other = win.parentElement.querySelector('[data-os="mac"]');
+          if (!other) continue;
+          win.before(other);
+          other.classList.remove('button-alt');
+          win.classList.add('button-alt');
+        }
+      })();
+    </script>
   </main>
 </body>
 </html>
