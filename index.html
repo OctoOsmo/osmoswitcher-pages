@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="lang.js"></script>
 </head>
 <body>
@@ -327,6 +327,47 @@
           win.before(other);
           other.classList.remove('button-alt');
           win.classList.add('button-alt');
+        }
+      })();
+    </script>
+    <script>
+      // On a phone or tablet the app can't be installed: instead of the download buttons, say it's for a computer
+      // and offer to send the link there.
+      (() => {
+        const hints = navigator.userAgentData;
+        const ua = navigator.userAgent;
+        const phone = (hints && hints.mobile) || /Android|iPhone|iPad|iPod/.test(ua)
+          || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+        if (!phone) return;
+        document.documentElement.classList.add('phone');
+        const link = 'https://switcher.osmosoft.app/';
+        for (const box of document.querySelectorAll('.cta, .dock')) {
+          const ru = !!box.closest('[data-only="ru"]');
+          const note = document.createElement('span');
+          note.className = 'phone-note';
+          note.textContent = ru ? 'OsmoSwitcher — программа для Mac и Windows. Откройте сайт на компьютере.'
+            : 'OsmoSwitcher is an app for Mac and Windows. Open this site on your computer.';
+          const send = document.createElement('button');
+          send.type = 'button';
+          send.className = 'button';
+          const label = ru ? 'Отправить ссылку себе' : 'Send the link to yourself';
+          send.textContent = label;
+          send.addEventListener('click', async () => {
+            if (navigator.share) {
+              try { await navigator.share({ title: 'OsmoSwitcher', url: link }); } catch {}
+              return;
+            }
+            try {
+              await navigator.clipboard.writeText(link);
+              send.textContent = ru ? 'Ссылка скопирована' : 'Link copied';
+              setTimeout(() => { send.textContent = label; }, 2000);
+            } catch {}
+          });
+          if (box.classList.contains('dock')) {
+            box.append(send);
+          } else {
+            box.append(note, send);
+          }
         }
       })();
     </script>

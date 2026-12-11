@@ -787,3 +787,8 @@ pre.cmd {
 @media (prefers-color-scheme: dark) {
   .gift strong { color: #ff8fc4; }
 }
+
+/* Phones and tablets: no downloads, a note and a button to send the link to a computer. */
+.phone [data-os] { display: none; }
+.phone-note { display: block; flex-basis: 100%; color: var(--muted); }
+button.button { font-family: inherit; font-size: inherit; cursor: pointer; border: 0; }
