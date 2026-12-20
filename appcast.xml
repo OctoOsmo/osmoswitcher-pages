@@ -3,12 +3,12 @@
   <channel>
     <title>OsmoSwitcher</title>
     <item>
-      <title>1.1 (106)</title>
-      <pubDate>Sun, 20 Dec 2026 00:07:25 +0000</pubDate>
-      <sparkle:version>106</sparkle:version>
+      <title>1.1 (108)</title>
+      <pubDate>Sun, 20 Dec 2026 20:25:33 +0000</pubDate>
+      <sparkle:version>108</sparkle:version>
       <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/mac/OsmoSwitcher-Mac-1.1-106.dmg" type="application/octet-stream" sparkle:edSignature="Yzn7YDVVDQnhLccS8fiMBF3JseoeyANWa5tlHktBjG5UwPenZ1/e+DfUpvJCAnGPmAlafpQz8mr+bZ8/XBXrCg==" length="5875216"/>
+      <enclosure url="https://github.com/OctoOsmo/osmoswitcher-pages/releases/download/mac/OsmoSwitcher-Mac-1.1-108.dmg" type="application/octet-stream" sparkle:edSignature="yYz/E0wH2wE/pUHsTjYKiMM17QoYHx3tyeYO5KNyfKptbHrINAYwA04KT9jo0sL1Jl+Kk+dOhdOpEsdLt5hyAQ==" length="5881081"/>
     </item>
   </channel>
 </rss>
